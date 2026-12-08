@@ -560,48 +560,45 @@
 
 - Reemplazada por la sección 2026-10-22 (más abajo).
 
-## Estado vigente — corte 2026-11-06
+## Estado vigente — corte 2026-12-05
 
-Este bloque reemplaza a las secciones de `2026-10-22` y `2026-11-06` (recuperables con Git). Las secciones anteriores son historia.
+Este bloque reemplaza a la sección de `2026-11-06` (recuperable en Git). Las secciones anteriores son historia.
 
-- Árbol al corte: `main` en `5b31a07`, publicado en `origin/main`. Hay cambios sin commitear: los tres canónicos de esta consolidación y los rectores alineados (`AGENTS.md`, `README.md`, `data/shared/lab08/README.md`, `profiles/nosql-mongodb/README.md`, `docs/REGISTRO_CAMBIOS.md`).
+- Árbol al corte: `main` en `6c13f29` (`2026-11-06 18:15:32 -0300`, *"Version consolidada del laboratorio Big Data (v0.4.1)"*), sincronizado con `origin/main` como único commit del historial consolidado, más los cambios locales de esta consolidación (`docs/CONTEXT.md`, `docs/HANDOFF.md`) y alineación de rectores (`profiles/nosql-mongodb/README.md`, `data/shared/lab08/README.md`, `docs/REGISTRO_CAMBIOS.md`) sin commitear.
 
 ### Estado verificable
 
-- Ejecutadas `PC-01` a `PC-07`, `PC-09`, `PC-10` y `PC-11` de `docs/PLAN.md`. `PC-08` (registro documental) quedó en `DT-051` y `DT-052`.
-- Evidencia: commits `ee16f11` (`AGENTS.md`), `0b13f2f` (migración a `VERSION`), `06583fd` y `5b31a07` (documentación).
-- Rectores alineados (sin commitear, `DT-054` y `DT-055`): `AGENTS.md` con roles y `VERSION`; `README.md`; README de `lab08` y del perfil MongoDB; `REGISTRO_CAMBIOS.md`.
-- Validación realizada: `bash -n` en 37 `.sh`; parseo sin errores de 31 `.ps1` de `containers/scripts/`; `grep` sin tag de proyecto fuera de `VERSION` en archivos vivos. No se ejecutó ningún contenedor ni build: nada está validado en runtime.
-- `PC-12` y `PC-13` canceladas (`DT-053`): el ambiente docente ya no está disponible y el usuario eliminó el ambiente local de Podman. `PC-14` y `PC-15` sin ejecutar.
+- La consolidación a `v0.4.1` (`PC-01`–`PC-11`, `DT-049`–`DT-055`) quedó integrada en el commit `6c13f29`.
+- Verificaciones estáticas en este corte: `git status`, `git log` y `git ls-files` confirmados; `VERSION` contiene `v0.4.1`; `.artifacts/pig-0.18.0-SNAPSHOT-course.tgz` y `.sha256` presentes; parseo PowerShell de `docs/private/publish-dockerhub.ps1` falla en líneas `88` y `89` (2 errores de sintaxis `$var:`).
+- Verificación de runtime: **no ejecutada**. `podman.exe` está presente en `C:\Users\xbash\AppData\Local\Programs\Podman\podman.exe`, pero `podman --version` y `podman machine list` devolvieron `Access is denied` al leer `C:\Users\xbash\AppData\Roaming\containers\storage.conf`.
+- `PC-12` y `PC-13` canceladas (`DT-053`) por indisponibilidad del ambiente docente y retiro previo del ambiente local de Podman; `PC-14` y `PC-15` permanecen abiertas.
 
 ### Ruta de lectura mínima
 
 1. `AGENTS.md`.
-2. Este bloque.
-3. `docs/DECISIONS.md`: `DT-048` a `DT-053`.
-4. `docs/CONTEXT.md`, bloque «Estado vigente».
-5. `docs/PLAN.md` solo para `PC-14` y `PC-15`.
+2. Este bloque (`docs/HANDOFF.md`).
+3. `docs/DECISIONS.md`: `DT-048` a `DT-055`.
+4. `docs/CONTEXT.md`, bloque «Estado vigente — corte 2026-12-05».
+5. `docs/PLAN.md` solo para referencia de `PC-14` y `PC-15`.
 
-### Próxima acción
+### Próxima acción (ejecución técnica, priorizada)
 
-No hay tarea de ejecución obligatoria. Opciones, según decida el usuario:
-
-0. Hacer commit de los cambios sin commitear (revisar `git diff`); después, push si el usuario lo pide.
-1. Corregir `docs/private/publish-dockerhub.ps1` (2 errores de parseo previos: `$var:` sin llaves, líneas 88 y 89) si se va a usar de nuevo.
-2. Ejecutar los comandos de `docs/comandos-lab08-entrega.md` en un `mongo` real cuando exista ambiente (sin ejecutar hasta hoy).
-3. Cuando exista un ambiente Podman o un host Linux: `PC-13`, `PC-14` y `PC-15`. Cierre: salida real registrada, imágenes con tag `v0.4.1` y lista de lo no probado.
+1. **P0 — Revisar y commitear** (solo si el usuario lo autoriza) los cambios locales de esta consolidación y alineación de rectores tras revisar `git diff`.
+2. **P0 (si se va a publicar) — Corregir `docs/private/publish-dockerhub.ps1`**: delimitar con `${}` las 2 referencias de variable en líneas `88` y `89` y verificar con `[System.Management.Automation.Language.Parser]::ParseFile(...)` que dé `0` errores.
+3. **P1 (condicionada a ambiente operativo) — Revalidar runtime local y `lab08`**: si se restaura Podman local, ejecutar `status.ps1`, `smoke-test.ps1` y los comandos de `data/shared/lab08/docs/comandos-lab08-entrega.md` sobre un `mongo` real, registrando logs/resultados en `evidencia/` y `data/shared/lab08/{logs,results}/`.
+4. **P1 (condicionada a host Linux autorizado) — Cerrar `PC-14`**: validar wrappers `bash` (`status.sh`, `up.sh`, `test-operational.sh`) en Linux real y registrar salida y cobertura.
 
 ### Pendientes de decisión del usuario
 
-- `D-D`: publicar o no las imágenes `v0.4.1` y qué host Linux usar para validar los wrappers `bash`.
-- Mapeo de los roles Ejecutor/Planificador/Superior a modelos concretos (`DT-055`; no consta en `AGENTS.md`).
-- Confirmar expresamente `DT-051` y el alcance de `DT-052` (se registraron por aprobación implícita).
+- `D-D` / `PC-15`: decidir si se publican las imágenes `v0.4.1` en Docker Hub y qué host Linux se autoriza para ejecutar `PC-14`.
+- Confirmar si se restaura Podman local para reabrir `PC-13` y ejecutar `lab08`.
+- Confirmar expresamente `DT-051` y el alcance de `DT-052` (registrados por aprobación implícita el `2026-11-06`).
+- Definir mapeo concreto de roles `Ejecutor` / `Planificador` / `Superior` (`DT-055`; hoy no consta en `AGENTS.md`).
 
 ### Riesgos, bloqueos y discrepancias
 
-- `lab08`: `logs/`, `results/` y `notes/` están vacíos; la validación funcional del 2026-08-05 consta solo en los README. La versión real de `mongod` docente no se confirmará (`DT-053`); `mongo:4.4.14` es un supuesto.
-- `lab08`: la serie es `Two and a Half Men` (`DT-054`); los comandos adaptados no se ejecutaron. `docs/comandos-lab08-entrega-friends.txt` queda como entrega histórica con `Friends` (incluye nombres de alumnos y un `ObjectId` real).
-- Paridad `.ps1` / `.sh` incompleta en `reset-data`, `run-spark-smoke` y `smoke-test` (anterior a este tramo).
-- `docs/private/` no está versionado; `publish-dockerhub.ps1` fue editado y conserva una copia `.bak` local.
-- `VERSION` no tiene LF final; los lectores recortan espacios y no hay efecto conocido.
-- La VM `podman-machine-default` puede seguir encendida (se arrancó durante `PC-13`).
+- **Sin runtime operativo:** el ambiente docente no está disponible (`DT-053`) y en este entorno `podman` falla con `Access is denied` sobre `storage.conf`; nada de `v0.4.1` está validado en ejecución tras migrar a `VERSION`.
+- `lab08`: `logs/`, `results/` y `notes/` están vacíos; la validación funcional del `2026-08-05` consta solo como declaración en los README. La versión real de `mongod` docente no se confirmará (`DT-053`), `mongo:4.4.14` es supuesto y los comandos adaptados a `Two and a Half Men` (`DT-054`) llevan marcador `OBJECT_ID_REAL_DE_TWO_AND_A_HALF_MEN` sin ejecutar. `docs/comandos-lab08-entrega-friends.txt` se conserva como registro histórico.
+- `docs/private/publish-dockerhub.ps1` (no versionado) presenta 2 errores de parseo en líneas `88` y `89`; no existe copia `.bak` en `docs/private/`.
+- Paridad `.ps1` / `.sh` incompleta en `reset-data`, `run-spark-smoke` y `smoke-test` (sin `.sh`, anterior a este corte).
+- `VERSION` no tiene `LF` final; los lectores recortan espacios y no hay efecto conocido.

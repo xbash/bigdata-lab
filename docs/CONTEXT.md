@@ -976,23 +976,25 @@
 - Las decisiones, bitácoras, pendientes y evidencia histórica permanecen en `docs/`; no se copiaron al `AGENTS.md`.
 - El estado de Git observado al cierre contiene `AGENTS.md` como archivo modificado; no se realizaron commits, publicaciones ni staging.
 
-## Estado vigente — corte 2026-11-06
+## Estado vigente — corte 2026-12-05
 
-Este bloque reemplaza a las secciones de `2026-10-22` y `2026-11-06`. Las secciones previas son historia; donde digan que `lab08`/MongoDB no está implementado o que la versión vive en `conf/image-tags.conf`, rige este bloque. Árbol: `main` en `5b31a07` más cambios sin commitear (canónicos y rectores alineados).
+Este bloque reemplaza a la sección de `2026-11-06` (recuperable en el historial previo del archivo o en Git). Las secciones previas son historia; donde digan que `lab08`/MongoDB no está implementado o que la versión vive en `conf/image-tags.conf`, rige este bloque. Árbol base: `main` en `6c13f29` (`2026-11-06 18:15:32 -0300`, *"Version consolidada del laboratorio Big Data (v0.4.1)"*, único commit en el historial consolidado y sincronizado con `origin/main`), más los cambios locales de esta consolidación y alineación de rectores sin commitear.
 
 ### Estado técnico
 
-- La versión del proyecto vive solo en `VERSION` (`v0.4.1`, `DT-049`). `containers/scripts/common.ps1` y `containers/scripts/bash/common.sh` la leen y fijan `BIGDATA_IMAGE_TAG` en el entorno; ya no se pasa `--env-file`. `conf/image-tags.conf` fue retirado. Los `compose*.yml` usan `${BIGDATA_IMAGE_TAG}`.
-- `README.md` y los README de perfil no citan el tag del proyecto. Los documentos históricos sí lo hacen y se conservan.
-- Los documentos duplicados (`CONTEXTO_PROYECTO`, `DECISIONES_TECNICAS`, `PENDIENTES`) ya no existen; los canónicos son `CONTEXT`, `DECISIONS` y `HANDOFF`.
-- `AGENTS.md` expresa la selección de recursos con los roles Ejecutor, Planificador y Superior (`DT-055`) y cita `VERSION` entre las rutas canónicas. `docs/REGISTRO_CAMBIOS.md` tiene una entrada 2026-11-06 (sin commitear).
-- `lab08` / MongoDB: overlay versionado (`compose.mongodb.yml`, `mongo:4.4.14`, contenedor `bigdata-mongodb`, wrappers `up`, `status`, `down`, `shell` en `containers/scripts/` y `containers/scripts/bash/`). Ver `DT-051`. Serie del laboratorio: `Two and a Half Men`, TVMaze 130 (`DT-054`); los comandos de `docs/comandos-lab08.md` y `docs/comandos-lab08-entrega.md` están adaptados a ella (sin ejecutar); `…-entrega-friends.txt` es una entrega histórica.
-- `lab01` a `lab07`: la documentación histórica declara ejecución local satisfactoria; no se revalidó nada en este tramo.
-- Evidencia de lo anterior: commits `0b13f2f` y `06583fd`; `bash -n` y parseo `.ps1` sin errores.
+- La versión del proyecto vive solo en `VERSION` (`v0.4.1`, `DT-049`/`DT-052`). `containers/scripts/common.ps1` y `containers/scripts/bash/common.sh` la leen y fijan `BIGDATA_IMAGE_TAG` en el entorno; no se pasa `--env-file` y `conf/image-tags.conf` no existe en el árbol. Los `compose*.yml` (`compose.yml`, `compose.spark.yml`, `compose.ir.yml`, `compose.hive.yml`, `compose.cassandra.yml`, `compose.mongodb.yml`) usan `${BIGDATA_IMAGE_TAG}`.
+- `README.md` y los `README.md` de perfil no citan el tag del proyecto; los documentos históricos sí lo hacen y se conservan.
+- Los documentos duplicados (`CONTEXTO_PROYECTO`, `DECISIONES_TECNICAS`, `PENDIENTES`) no existen; los canónicos son `docs/CONTEXT.md`, `docs/DECISIONS.md` y `docs/HANDOFF.md`.
+- `AGENTS.md` expresa la selección de recursos con los roles `Ejecutor`, `Planificador` y `Superior` (`DT-055`) y cita `VERSION` entre las rutas canónicas. `CLAUDE.md` referencia únicamente `@AGENTS.md`.
+- Artefactos locales para build base presentes en `.artifacts/`: `pig-0.18.0-SNAPSHOT-course.tgz` y `pig-0.18.0-SNAPSHOT-course.tgz.sha256`.
+- `lab08` / MongoDB: overlay versionado (`compose.mongodb.yml` con `mongo:4.4.14`, contenedor `bigdata-mongodb`, wrappers `up`, `status`, `down`, `shell` en `containers/scripts/` y `containers/scripts/bash/`), `load-lab08-base-data.ps1` en `data/shared/lab08/scripts/` y documentación alineada (`profiles/nosql-mongodb/README.md`, `data/shared/lab08/README.md`). Serie del laboratorio: `Two and a Half Men`, TVMaze `130` (`DT-054`); `data/shared/lab08/docs/comandos-lab08.md` y `comandos-lab08-entrega.md` están adaptados a ella (sin ejecutar); `comandos-lab08-entrega-friends.txt` queda como registro histórico.
+- `lab01` a `lab07`: la documentación histórica declara ejecución local satisfactoria; no se revalidó nada en este corte.
+- Paridad `.ps1` / `.sh`: incompleta en `reset-data`, `run-spark-smoke` y `smoke-test` (sin equivalente `.sh`, anterior a este corte).
 
-### Límites
+### Límites y verificaciones del corte
 
-- Todo lo hecho en este tramo se validó solo de forma estática. No hay ambiente Podman local ni ambiente docente disponibles (`DT-053`).
-- `data/shared/lab08/logs/`, `results/` y `notes/` están vacíos; la validación funcional de `lab08` no tiene evidencia local. Los README de `lab08` y del perfil MongoDB lo declaran así.
-- La versión real de `mongod` docente sigue sin confirmarse.
+- No se ejecutaron builds, contenedores ni pruebas runtime. El binario `C:\Users\xbash\AppData\Local\Programs\Podman\podman.exe` existe en el host, pero `podman --version` y `podman machine list` fallaron en este entorno con `open C:\Users\xbash\AppData\Roaming\containers\storage.conf: Access is denied`. No hay ambiente docente disponible (`DT-053`).
+- `data/shared/lab08/logs/`, `results/` y `notes/` están vacíos; la validación funcional de `lab08` no tiene evidencia local y `mongo:4.4.14` sigue sin confirmación de `mongod` docente.
+- `docs/private/publish-dockerhub.ps1` (no versionado) sigue fallando al parsear en PowerShell por 2 referencias `$var:` sin llaves en las líneas `88` y `89`; no existe copia `.bak` en `docs/private/`.
+- `VERSION` no tiene salto de línea (`LF`) final.
 - Restricciones permanentes: `AGENTS.md` (arquitectura `core` más overlays, cambios mínimos, `reset-data.ps1` solo con autorización explícita, sin secretos en el repositorio).

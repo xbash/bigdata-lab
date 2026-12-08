@@ -26,6 +26,7 @@ Al 2026-08-05, este laboratorio tiene:
 
 - `datasets/`
 - `docs/`
+- `logs/`
 - `notes/`
 - `results/`
 - `scripts/`

@@ -20,7 +20,7 @@ Flujo disponible en este checkout:
 ## Archivos clave
 
 - `profiles/nosql-mongodb/`
-- `docs/accesos_servidores.csv`
+- `docs/private/accesos_servidores.csv`
 - `data/shared/lab08/`
 
 ## Limites

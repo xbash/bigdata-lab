@@ -982,3 +982,17 @@
 
 - Solo validacion estatica (`bash -n`, parseo de `.ps1`, `grep`); no se ejecutaron contenedores ni builds.
 - No hay ambiente Podman local ni ambiente docente disponibles.
+
+## 2026-12-05
+
+### Cambios realizados en la sesion
+
+- Se consolido el estado vigente en `docs/CONTEXT.md` y `docs/HANDOFF.md` tomando como base el commit `6c13f29` (`v0.4.1`, `main` sincronizado con `origin/main`).
+- Se alinearon los rectores locales con discrepancias verificadas:
+  - `profiles/nosql-mongodb/README.md`: correccion de ruta a `docs/private/accesos_servidores.csv`.
+  - `data/shared/lab08/README.md`: incorporacion de `logs/` en `Carpetas presentes`.
+
+### Verificaciones y limites
+
+- Inspeccion de Git (`git status`, `git log`, `git ls-files`), existencia de rutas locales y parseo PowerShell de `docs/private/publish-dockerhub.ps1` (continua reportando 2 errores de sintaxis en lineas `88` y `89`).
+- No se ejecutaron builds, contenedores ni pruebas runtime (`podman --version` y `podman machine list` fallaron en este entorno con `Access is denied` sobre `storage.conf`).
